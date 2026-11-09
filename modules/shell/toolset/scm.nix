@@ -8,6 +8,11 @@
 let
   inherit (lib.attrsets) attrValues optionalAttrs;
   inherit (lib.modules) mkIf;
+
+  # SSH commit signing (dedicated key, separate from the auth keys)
+  sshHome = "${config.hm.home.homeDirectory}/.ssh";
+  signingKeyPub = "${sshHome}/id_ed25519_signing.pub";
+  signingKeyContents = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO6+szj+x9DfjpxeGgc+K7JMWRYFXKKmln0TJeQ9+QAO";
 in
 {
   options.modules.shell.toolset.scm =
@@ -70,6 +75,10 @@ in
           whitespace-error-style = "22 reverse";
         };
       };
+    hm.home.file.".ssh/allowed_signers".text = ''
+      rolfst@gmail.com ${signingKeyContents}
+    '';
+
     hm.programs.git =
       let
         inherit (config.modules.themes.colors.main) types normal bright;
@@ -219,13 +228,17 @@ in
           column = {
             ui = "auto";
           };
-          commit.gpgSign = false;
+          commit.gpgSign = true;
+          gpg = {
+            format = "ssh";
+            ssh.allowedSignersFile = "${sshHome}/allowed_signers";
+          };
           # credential.helper = "${pkgs.gitFull}/bin/git-credential-libsecret";
 
           user = {
             name = "rolfst";
             email = "rolfst@gmail.com";
-            signKey = "7CE0453D6767DBD1";
+            signingKey = signingKeyPub;
           };
 
           tag.gpgSign = true;
@@ -318,6 +331,11 @@ in
         };
         remotes.origin = {
           auto-track-bookmarks = "*";
+        };
+        signing = {
+          behavior = "own";
+          backend = "ssh";
+          key = signingKeyPub;
         };
       };
     };
