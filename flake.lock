@@ -679,11 +679,11 @@
     "nvim-dir": {
       "flake": false,
       "locked": {
-        "lastModified": 1790941960,
-        "narHash": "sha256-HEZS2TediwAlLoTm+ortmhe3W/NJ17HkODKBMszgFKA=",
+        "lastModified": 1793710459,
+        "narHash": "sha256-mhAPlZKM2Qty63WB7qUvWQnGaodNB8vPQULfg40idnc=",
         "ref": "refs/heads/master",
-        "rev": "afa8f8e261f03117663f7511770fa30cc6cf07e2",
-        "revCount": 224,
+        "rev": "0132755530bc67b6bcd850fea488850969875dcf",
+        "revCount": 225,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/rolfst/nvim.git"
