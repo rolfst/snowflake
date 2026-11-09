@@ -57,7 +57,22 @@ in
             lazygit
             compress
             ;
+          glow = pkgs.yaziPlugins.glow.overrideAttrs (old: {
+            postPatch = (old.postPatch or "") + ''
+              substituteInPlace main.lua \
+                --replace-fail ':args(' ':arg(' \
+                --replace-fail 'ya.preview_widgets(job, { ui.Text.parse(lines):area(job.area) })' 'ya.preview_widget(job, ui.Text.parse(lines):area(job.area))' \
+                --replace-fail 'ya.mgr_emit(' 'ya.emit('
+            '';
+          });
         };
+
+        settings.plugin.prepend_previewers = [
+          {
+            url = "*.md";
+            run = "glow";
+          }
+        ];
 
         keymap = {
           mgr.prepend_keymap = [
@@ -146,6 +161,7 @@ in
           lshw
           file
           zoxide
+          glow
           ;
 
         # GNU Alternatives
