@@ -27,6 +27,8 @@ in {
       user.packages = [
         (pkgs.azure-cli.withExtensions [
           pkgs.azure-cli.extensions.azure-devops
+          pkgs.azure-cli.extensions.quota
+          pkgs.azure-cli.extensions.mdp
         ])
       ];
     })
